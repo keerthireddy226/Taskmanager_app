@@ -1,0 +1,21 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  username: myapp
+  password: 1234
+  host: localhost
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
+development:
+  <<: *default
+  database: taskmanager_app_development
+
+test:
+  <<: *default
+  database: taskmanager_app_test
+
+production:
+  <<: *default
+  database: taskmanager_app_production
+  username: myapp
+  password: 1234
